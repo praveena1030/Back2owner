@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Matches - Back2Owner</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f7fb;
+            margin: 0;
+        }
+
+        header {
+            background: #1f3c88;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 850px;
+            margin: 35px auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1f3c88;
+        }
+
+        .notification {
+            background: #fff8e1;
+            border-left: 6px solid #f39c12;
+            padding: 18px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #ddd;
+        }
+
+        .notification h2 {
+            margin-top: 0;
+            color: #d68910;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .match-card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        .score {
+            text-align: center;
+            background: #eaf7ee;
+            padding: 12px;
+            border-radius: 8px;
+            color: #218838;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .details {
+            display: flex;
+            gap: 20px;
+        }
+
+        .lost-box,
+        .found-box {
+            flex: 1;
+            padding: 18px;
+            border-radius: 10px;
+        }
+
+        .lost-box {
+            background: #fff0f0;
+            border-left: 5px solid #e74c3c;
+        }
+
+        .found-box {
+            background: #effbf3;
+            border-left: 5px solid #27ae60;
+        }
+
+        .lost-box h2 {
+            color: #e74c3c;
+        }
+
+        .found-box h2 {
+            color: #27ae60;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin: 30px;
+            text-decoration: none;
+            color: #1f3c88;
+            font-weight: bold;
+        }
+
+        .no-match {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #ddd;
+        }
+
+        @media (max-width: 700px) {
+            .details {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    🤖 Back2Owner - Smart Matching
+</header>
+
+<div class="container">
+
+    <h1>🎯 Possible Matches</h1>
+
+    <p class="subtitle">
+        Smart comparison of lost and found item reports
+    </p>
+
+    {% if matches %}
+
+        <div class="notification">
+
+            <h2>🔔 Notification</h2>
+
+            <p>
+                <b>Possible match found!</b>
+                We found {{ matches|length }} possible matching item(s).
+            </p>
+
+            <p>
+                Please check the match score and item details below.
+            </p>
+
+        </div>
+
+
+        {% for lost, found, score in matches %}
+
+        <div class="match-card">
+
+            <div class="score">
+                🎯 Match Score: {{ score }}%
+            </div>
+
+            <div class="details">
+
+                <div class="lost-box">
+
+                    <h2>🔴 Lost Item</h2>
+
+                    <p><b>Category:</b> {{ lost[1] }}</p>
+                    <p><b>Name:</b> {{ lost[2] }}</p>
+                    <p><b>Colour:</b> {{ lost[3] }}</p>
+                    <p><b>Location:</b> {{ lost[4] }}</p>
+                    <p><b>Description:</b> {{ lost[7] }}</p>
+
+                </div>
+
+
+                <div class="found-box">
+
+                    <h2>🟢 Found Item</h2>
+
+                    <p><b>Category:</b> {{ found[1] }}</p>
+                    <p><b>Name:</b> {{ found[2] }}</p>
+                    <p><b>Colour:</b> {{ found[3] }}</p>
+                    <p><b>Location:</b> {{ found[4] }}</p>
+                    <p><b>Description:</b> {{ found[7] }}</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="no-match">
+
+            <h2>🔍 No Matches Found</h2>
+
+            <p>
+                There are currently no possible matches.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <a class="back" href="/">
+        ⬅ Back to Home
+    </a>
+
+</div>
+
+</body>
+</html>

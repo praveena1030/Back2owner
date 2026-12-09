@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report Found Item - Back2Owner</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f7fb;
+            margin: 0;
+        }
+
+        header {
+            background: #1f3c88;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 650px;
+            margin: 40px auto;
+        }
+
+        .form-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1f3c88;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 90px;
+            resize: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #1f3c88;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    🟢 Back2Owner - Found Item
+</header>
+
+<div class="container">
+
+    <div class="form-box">
+
+        <h1>Report Found Item</h1>
+
+        <form action="/submit_found" method="POST">
+
+            <label>Category</label>
+            <input type="text"
+                   name="category"
+                   placeholder="Example: Electronics"
+                   required>
+
+            <label>Item Name</label>
+            <input type="text"
+                   name="name"
+                   placeholder="Example: Black Wallet"
+                   required>
+
+            <label>Colour</label>
+            <input type="text"
+                   name="colour"
+                   placeholder="Example: Black"
+                   required>
+
+            <label>Location</label>
+            <input type="text"
+                   name="location"
+                   placeholder="Example: CSE Block"
+                   required>
+
+            <label>Date</label>
+            <input type="date"
+                   name="date"
+                   required>
+
+            <label>Time</label>
+            <input type="time"
+                   name="time"
+                   required>
+
+            <label>Description</label>
+            <textarea name="description"
+                      placeholder="Describe the found item..."></textarea>
+
+            <button type="submit">
+                🟢 Submit Found Report
+            </button>
+
+        </form>
+
+        <a class="back" href="/">
+            ⬅ Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

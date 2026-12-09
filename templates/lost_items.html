@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lost Items - Back2Owner</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f7fb;
+            margin: 0;
+        }
+
+        header {
+            background: #1f3c88;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 850px;
+            margin: 35px auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1f3c88;
+        }
+
+        .search {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #ddd;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 65%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #1f3c88;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #ddd;
+            border-left: 5px solid #e74c3c;
+        }
+
+        .card h2 {
+            color: #e74c3c;
+        }
+
+        .item-image {
+            width: 220px;
+            max-width: 100%;
+            border-radius: 10px;
+            margin: 10px 0 15px 0;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin: 30px;
+            text-decoration: none;
+            color: #1f3c88;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    🔴 Back2Owner - Lost Items
+</header>
+
+<div class="container">
+
+    <h1>🔎 Lost Items</h1>
+
+    <div class="search">
+
+        <form action="/lost_items" method="GET">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search item, colour, location..."
+                value="{{ search }}"
+            >
+
+            <button type="submit">
+                🔍 Search
+            </button>
+
+        </form>
+
+    </div>
+
+
+    {% if items %}
+
+        {% for item in items %}
+
+        <div class="card">
+
+            <h2>{{ item[2] }}</h2>
+
+            <!-- ITEM IMAGE -->
+
+            {% if item[9] %}
+                <img
+                    class="item-image"
+                    src="{{ url_for('static', filename='uploads/' + item[9]) }}"
+                    alt="Lost Item Image"
+                >
+            {% endif %}
+
+            <p><b>Category:</b> {{ item[1] }}</p>
+
+            <p><b>Colour:</b> {{ item[3] }}</p>
+
+            <p><b>Location:</b> {{ item[4] }}</p>
+
+            <p><b>Date:</b> {{ item[5] }}</p>
+
+            <p><b>Time:</b> {{ item[6] }}</p>
+
+            <p><b>Description:</b> {{ item[7] }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="card">
+            <h2>No Lost Items Found</h2>
+            <p>Try another search.</p>
+        </div>
+
+    {% endif %}
+
+
+    <a class="back" href="/">
+        ⬅ Back to Home
+    </a>
+
+</div>
+
+</body>
+</html>
